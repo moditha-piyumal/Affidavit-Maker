@@ -56,20 +56,20 @@
     @keyframes emptyFieldPulse {
       0%, 100% {
         border-color: #ef4444;
-        box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.22), 0 0 8px rgba(239, 68, 68, 0.32);
-        background-color: #fff8f8;
+        box-shadow: 0 0 0 2.5px rgba(239, 68, 68, 0.30), 0 0 10px rgba(239, 68, 68, 0.38);
+        background-color: #fff6f6;
       }
       50% {
         border-color: #dc2626;
-        box-shadow: 0 0 0 4.5px rgba(239, 68, 68, 0.50), 0 0 16px rgba(220, 38, 38, 0.55);
-        background-color: #ffeded;
+        box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.62), 0 0 18px rgba(220, 38, 38, 0.68);
+        background-color: #ffe3e3;
       }
     }
 
     body.glow-enabled input[type="text"].is-empty,
     body.glow-enabled input[type="date"].is-empty,
     body.glow-enabled textarea.is-empty {
-      animation: emptyFieldPulse 1.6s ease-in-out infinite;
+      animation: emptyFieldPulse 1.55s ease-in-out infinite;
     }
 
     body.glow-enabled input[type="text"].is-empty:focus,
@@ -77,7 +77,7 @@
     body.glow-enabled textarea.is-empty:focus {
       animation: none;
       border-color: #dc2626;
-      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.28);
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.32);
       background-color: #ffffff;
     }
 
@@ -95,7 +95,7 @@
       z-index: 100;
       background: linear-gradient(135deg, var(--primary-deep) 0%, var(--primary) 55%, var(--primary-bright) 100%);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(72, 6, 13, 0.30);
+      box-shadow: 0 4px 16px rgba(72, 6, 13, 0.32);
     }
 
     .topbar-main {
@@ -275,7 +275,7 @@
     /* ===== Main Container ===== */
     .container {
       max-width: 980px;
-      margin: 20px auto 56px;
+      margin: 22px auto 64px;
       padding: 0 14px;
     }
 
@@ -285,7 +285,7 @@
       border-left: 6px solid var(--primary);
       border-radius: var(--radius);
       padding: 13px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: 15px;
       color: #361920;
       box-shadow: 0 1px 5px rgba(166, 20, 34, 0.07);
@@ -302,7 +302,7 @@
       color: #0e5234;
       border-radius: var(--radius);
       padding: 11px 16px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: 14.5px;
       font-weight: 700;
       display: flex;
@@ -324,21 +324,20 @@
       font-family: inherit;
     }
 
-    /* ===== Section Cards ===== */
+    /* ===== Main Section Cards (Wide Spacing + Distinct Themes) ===== */
     .section-card {
       background: var(--card);
-      border: 1.5px solid var(--border);
-      border-top: 5px solid var(--primary);
-      border-radius: 12px;
-      margin-bottom: 22px;
-      box-shadow: 0 3px 12px rgba(117, 11, 22, 0.07);
+      border: 2.5px solid #2b2e3a;
+      border-radius: 14px;
+      margin-bottom: 46px;
+      box-shadow: 0 8px 24px rgba(30, 12, 16, 0.11);
       overflow: hidden;
     }
 
     .section-header {
-      background: var(--primary-soft);
-      border-bottom: 1.5px solid var(--accent-border);
-      padding: 13px 18px;
+      background: var(--primary);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.14);
+      padding: 15px 20px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
@@ -348,19 +347,116 @@
 
     .section-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 19.5px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: #ffffff;
     }
 
     .section-sub {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--en-sub);
+      color: rgba(255, 255, 255, 0.86);
     }
 
     .section-body {
-      padding: 20px;
+      padding: 22px;
+    }
+
+    /* Section 1: Preamble — Warm Crimson-Tinted Card */
+    #sec-preamble {
+      background: #fdecef;
+      border-color: #a61422;
+    }
+    #sec-preamble .section-header {
+      background: #a61422;
+    }
+
+    /* Section 2: Documents Container — Crisp Neutral Canvas so alternating Dark/Red cards pop */
+    #sec-docs {
+      background: #e3e6ee;
+      border-color: #1f222c;
+    }
+    #sec-docs .section-header {
+      background: #1f222c;
+    }
+    #sec-docs > .section-body {
+      padding: 22px 20px 26px;
+    }
+
+    /* Section 3: Final Consolidation — Warm Amber-Gold Card */
+    #sec-final {
+      background: #fdf3dc;
+      border-color: #9a5500;
+    }
+    #sec-final .section-header {
+      background: #9a5500;
+    }
+    #sec-final .name-chips-title,
+    #sec-final .check-label {
+      color: #5c3200;
+    }
+    #sec-final .output-box {
+      border-color: #b86b09;
+    }
+    #sec-final .output-header {
+      background: #9a5500;
+      border-bottom-color: #7c4400;
+    }
+    #sec-final .output-label {
+      color: #ffffff;
+    }
+    #sec-final .copy-btn {
+      background: #ffd966;
+      color: #361d00;
+      border-color: #e6b800;
+    }
+    #sec-final .copy-btn:hover {
+      background: #ffcf40;
+    }
+    #sec-final .copy-btn.copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* Section 4: Jurat — Deep Charcoal/Black Card */
+    #sec-jurat {
+      background: #222530;
+      border-color: #0f1117;
+      color: #f8fafc;
+    }
+    #sec-jurat .section-header {
+      background: #111319;
+    }
+    #sec-jurat .field-label,
+    #sec-jurat .radio-option {
+      color: #ffffff;
+    }
+    #sec-jurat .field-label .en-hint {
+      color: #cbd5e1;
+    }
+    #sec-jurat .output-box {
+      border-color: #52586d;
+    }
+    #sec-jurat .output-header {
+      background: #111319;
+      border-bottom-color: #3a3f52;
+    }
+    #sec-jurat .output-label {
+      color: #f8fafc;
+    }
+    #sec-jurat .copy-btn {
+      background: #dc2626;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+    #sec-jurat .copy-btn:hover {
+      background: #b91c1c;
+    }
+    #sec-jurat .copy-btn.copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
     }
 
     /* ===== Form Controls ===== */
@@ -388,9 +484,10 @@
     }
 
     .field-note {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 8px;
+      font-size: 14.5px;
+      color: #2f2a36;
+      margin-bottom: 10px;
+      font-weight: 600;
     }
 
     input[type="text"],
@@ -399,11 +496,11 @@
     textarea {
       width: 100%;
       padding: 10px 13px;
-      border: 1.5px solid #c9b5b9;
+      border: 1.5px solid #b8a3a8;
       border-radius: 8px;
       font-size: 16px;
       font-family: inherit;
-      color: var(--text);
+      color: #161012;
       background: #ffffff;
       transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
     }
@@ -417,7 +514,7 @@
     textarea:focus {
       outline: none;
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(166, 20, 34, 0.18);
+      box-shadow: 0 0 0 3px rgba(166, 20, 34, 0.22);
     }
 
     .grid-2 {
@@ -438,7 +535,7 @@
       gap: 14px 22px;
       align-items: center;
       justify-content: space-between;
-      margin: 10px 0 16px;
+      margin: 10px 0 22px;
       padding: 11px 15px;
       background: #ffffff;
       border: 1.5px solid var(--accent-border);
@@ -507,8 +604,8 @@
     }
 
     .sub-box {
-      background: var(--primary-tint);
-      border: 1.5px dashed #d995a0;
+      background: #fff7f8;
+      border: 1.5px dashed #c87b88;
       border-radius: 9px;
       padding: 15px;
       margin-bottom: 16px;
@@ -520,18 +617,18 @@
 
     /* ===== Generated English Output Box + Copy Button ===== */
     .output-box {
-      margin-top: 16px;
-      border: 2px solid #d59ba4;
+      margin-top: 18px;
+      border: 2px solid #b55a67;
       border-radius: 10px;
       background: #ffffff;
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(117, 11, 22, 0.06);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
 
     .output-header {
-      background: #f9e4e8;
-      border-bottom: 1.5px solid #e3b7bf;
-      padding: 9px 14px;
+      background: #8f101d;
+      border-bottom: 1.5px solid #6e0b15;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -542,7 +639,7 @@
     .output-label {
       font-size: 14.5px;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: #ffffff;
     }
 
     .output-text {
@@ -561,12 +658,12 @@
       flex: 0 0 auto;
       min-width: 144px;
       padding: 8px 16px;
-      border: 1.5px solid var(--primary);
+      border: 1.5px solid #ffd966;
       border-radius: 8px;
-      background: var(--primary);
-      color: #ffffff;
+      background: #ffd966;
+      color: #36070c;
       font-size: 14.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -578,12 +675,12 @@
     }
 
     .copy-btn:hover {
-      background: var(--primary-dark);
+      background: #ffcf40;
     }
 
     .copy-btn.copied {
       background: var(--green);
-      border-color: var(--green);
+      border-color: #a7f3d0;
       color: #ffffff;
     }
 
@@ -593,14 +690,13 @@
       color: var(--amber);
     }
 
-    /* ===== Document Clause Cards ===== */
+    /* ===== Document Clause Cards (Large Gap + Alternating Black/Charcoal & Red/Crimson) ===== */
     .doc-card {
-      border: 1.5px solid #e2bec4;
-      border-left: 5px solid var(--primary);
-      border-radius: 10px;
-      background: #fffdfd;
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      margin-bottom: 44px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(15, 18, 28, 0.18);
+      border: 3px solid #12141c;
     }
 
     .doc-card-header {
@@ -608,15 +704,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 9px;
-      border-bottom: 1.5px dashed #e6c2c8;
+      padding: 13px 18px;
+    }
+
+    .doc-card-body {
+      padding: 18px 20px 20px;
     }
 
     .doc-card-title {
-      font-size: 16.5px;
+      font-size: 18px;
       font-weight: 800;
-      color: var(--primary-dark);
+      letter-spacing: 0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .doc-card-controls {
@@ -626,11 +727,11 @@
     }
 
     .btn-mini {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      border: 1px solid #deb4bc;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
@@ -638,18 +739,18 @@
     }
 
     .btn-mini:hover:not(:disabled) {
-      background: #f6d7dd;
+      background: rgba(255, 255, 255, 0.32);
     }
 
     .btn-mini:disabled {
-      opacity: 0.4;
+      opacity: 0.38;
       cursor: not-allowed;
     }
 
     .btn-remove {
-      background: #2c1b1e;
-      color: #ffdce0;
-      border: 1px solid #4a2d32;
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffe2e6;
+      border: 1px solid rgba(255, 200, 208, 0.45);
       border-radius: 6px;
       padding: 5px 12px;
       font-size: 13.5px;
@@ -659,26 +760,136 @@
     }
 
     .btn-remove:hover {
-      background: var(--primary-dark);
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* ODD Document Cards (1, 3, 5...): Bold Dark Charcoal / Black Theme */
+    .doc-card:nth-child(odd) {
+      background: #232631;
+      border-color: #0e1017;
+      color: #f8fafc;
+    }
+
+    .doc-card:nth-child(odd) .doc-card-header {
+      background: #10121a;
+      border-bottom: 2px solid #383d4f;
+    }
+
+    .doc-card:nth-child(odd) .doc-card-title {
+      color: #ffd966;
+    }
+
+    .doc-card:nth-child(odd) .field-label {
+      color: #ffffff;
+    }
+
+    .doc-card:nth-child(odd) .field-label .en-hint {
+      color: #cbd5e1;
+    }
+
+    .doc-card:nth-child(odd) .sub-box {
+      background: #2f3344;
+      border-color: #64748b;
+    }
+
+    .doc-card:nth-child(odd) .output-box {
+      border-color: #525970;
+    }
+
+    .doc-card:nth-child(odd) .output-header {
+      background: #10121a;
+      border-bottom-color: #3a4054;
+    }
+
+    .doc-card:nth-child(odd) .copy-btn {
+      background: #dc2626;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    .doc-card:nth-child(odd) .copy-btn:hover {
+      background: #b91c1c;
+    }
+
+    .doc-card:nth-child(odd) .copy-btn.copied {
+      background: var(--green);
+      border-color: #a7f3d0;
+      color: #ffffff;
+    }
+
+    /* EVEN Document Cards (2, 4, 6...): Bold Crimson / Red Theme */
+    .doc-card:nth-child(even) {
+      background: #fad8de;
+      border-color: #9e1120;
+      color: #26070b;
+    }
+
+    .doc-card:nth-child(even) .doc-card-header {
+      background: #9e1120;
+      border-bottom: 2px solid #750b16;
+    }
+
+    .doc-card:nth-child(even) .doc-card-title {
+      color: #ffffff;
+    }
+
+    .doc-card:nth-child(even) .field-label {
+      color: #2b060b;
+    }
+
+    .doc-card:nth-child(even) .field-label .en-hint {
+      color: #7d1522;
+    }
+
+    .doc-card:nth-child(even) .sub-box {
+      background: #fff0f3;
+      border-color: #c25565;
+    }
+
+    .doc-card:nth-child(even) .output-box {
+      border-color: #9e1120;
+    }
+
+    .doc-card:nth-child(even) .output-header {
+      background: #9e1120;
+      border-bottom-color: #750b16;
+    }
+
+    .doc-card:nth-child(even) .copy-btn {
+      background: #14161f;
+      border-color: #14161f;
+      color: #ffffff;
+    }
+
+    .doc-card:nth-child(even) .copy-btn:hover {
+      background: #000000;
+    }
+
+    .doc-card:nth-child(even) .copy-btn.copied {
+      background: var(--green);
+      border-color: #a7f3d0;
       color: #ffffff;
     }
 
     .btn-add-doc {
-      background: var(--primary-tint);
+      background: #ffffff;
       color: var(--primary-dark);
-      border: 2px dashed var(--primary);
-      border-radius: 10px;
-      padding: 13px 18px;
+      border: 2.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 15px 18px;
       width: 100%;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
-      transition: background 0.15s;
+      transition: background 0.15s, color 0.15s;
+      margin-top: 4px;
     }
 
     .btn-add-doc:hover {
-      background: var(--primary-soft);
+      background: var(--primary);
+      color: #ffffff;
     }
 
     /* Name Variation Chips */
@@ -703,18 +914,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--primary-soft);
-      border: 1.5px solid #dfaeb6;
+      background: #ffffff;
+      border: 1.5px solid #d49a45;
       border-radius: 999px;
       padding: 5px 13px;
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: #4a2800;
       font-family: "Segoe UI", Arial, sans-serif;
     }
 
     .name-chip-num {
-      background: var(--primary);
+      background: #9a5500;
       color: #ffffff;
       width: 22px;
       height: 22px;
@@ -728,8 +939,8 @@
 
     .warn-note {
       background: var(--amber-bg);
-      border: 1.5px solid #f0c27b;
-      color: var(--amber);
+      border: 1.5px solid #e09c38;
+      color: #7c4400;
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 14.5px;
@@ -737,30 +948,48 @@
       margin-bottom: 12px;
     }
 
-    /* Fixed Clause 1 */
+    /* Fixed Clause 1 (Clearly separated from Preamble Output) */
     .fixed-clause-row {
+      margin-top: 26px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      padding: 12px 15px;
-      background: var(--primary-tint);
-      border: 1.5px solid var(--accent-border);
-      border-radius: 9px;
+      padding: 14px 16px;
+      background: #232631;
+      border: 2px solid #10121a;
+      border-radius: 10px;
+      color: #ffffff;
     }
 
     .fixed-clause-label {
       font-size: 14px;
       font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
+      color: #ffd966;
+      margin-bottom: 4px;
     }
 
     .fixed-clause-text {
       font-family: "Times New Roman", Georgia, Cambria, serif;
       font-size: 18.5px;
-      color: #161012;
+      color: #ffffff;
+    }
+
+    .fixed-clause-row .copy-btn {
+      background: #dc2626;
+      border-color: #f87171;
+      color: #ffffff;
+    }
+
+    .fixed-clause-row .copy-btn:hover {
+      background: #b91c1c;
+    }
+
+    .fixed-clause-row .copy-btn.copied {
+      background: var(--green);
+      border-color: #a7f3d0;
+      color: #ffffff;
     }
 
     /* Footer */
@@ -776,7 +1005,7 @@
       background: #ffffff;
       border: 2px solid var(--primary);
       border-radius: 12px;
-      margin-top: 28px;
+      margin-top: 32px;
       padding: 15px 20px;
       line-height: 1.6;
       box-shadow: 0 2px 8px rgba(166, 20, 34, 0.09);
@@ -909,7 +1138,7 @@
             <input type="text" id="deponentAddress" placeholder="උදා: 106/2, Usbim Janapadaya, Bambarawana, Maththaka" />
           </div>
 
-          <div class="toggle-row" style="margin-top: 6px; background: var(--primary-tint);">
+          <div class="toggle-row" style="margin-top: 8px; background: #ffffff;">
             <label class="check-label">
               <input type="checkbox" id="chkDetailedAddr" />
               ග්‍රාම නිලධාරී වසම / ප්‍රාදේශීය ලේකම් කොට්ඨාසය / දිස්ත්‍රික්කය / පළාත එක් කරන්න (විස්තරාත්මක ලිපිනයක් අවශ්‍ය නම් පමණක්)
@@ -1042,7 +1271,7 @@
         </div>
         <div class="section-body">
 
-          <div class="toggle-row" style="margin-top: 0; background: var(--primary-tint);">
+          <div class="toggle-row" style="margin-top: 0; background: #ffffff; border-color: #d49a45;">
             <label class="check-label">
               <input type="checkbox" id="chkIncludePreambleName" />
               ආරම්භක කොටසේ සඳහන් ප්‍රධාන නම වෙනස් නම්, එයද මෙම ලැයිස්තුවට ස්වයංක්‍රීයව එක් කරන්න
@@ -1730,6 +1959,7 @@
           </div>
         </div>
 
+        <div class="doc-card-body">
         <div class="grid-2">
           <div class="field">
             <label class="field-label" for="docOwner_${uid}">
@@ -1828,6 +2058,7 @@
             <button type="button" class="copy-btn" data-copy-target="outDoc_${uid}">පිටපත් කරන්න (Copy)</button>
           </div>
           <div class="output-text doc-output" id="outDoc_${uid}"></div>
+        </div>
         </div>
       `;
 
